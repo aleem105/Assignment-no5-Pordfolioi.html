@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Haleemuddin | Frontend Developer Portfolio</title>
+  <!-- Tailwind CSS v3 + Font Awesome Icons + Google Fonts (Inter) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom config to enable dark mode with class strategy, plus custom primary color -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Smooth scroll behavior & base transition */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      transition: background-color 0.3s ease, color 0.2s ease;
+    }
+    /* Custom utility for hover transition */
+    .transition-ease {
+      transition: all 0.25s ease-in-out;
+    }
+    .fancy-text {
+  font-family: "Brush Script MT", cursive; /* ya koi Google font use kar sakte ho */
+  font-size: 30px;
+  color: #d1e709;   /* pink color (HotPink) */
+  font-weight: normal;
+}
+  </style>
+</head>
+<body class="font-sans antialiased bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- ================= STICKY NAVBAR (Bonus) ================= -->
+  <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 shadow-sm transition-all">
+    <div class="container mx-auto px-5 md:px-8 py-3 flex flex-wrap justify-between items-center">
+      <!-- Logo / Brand -->
+      <a href="#" class="text-2xl font-bold bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent dark:from-primary-400 dark:to-indigo-400">Haleemuddin</a>
+      
+      <!-- Desktop Nav & Dark mode toggle -->
+      <div class="hidden md:flex items-center space-x-7">
+        <nav class="flex space-x-6 font-medium">
+          <a href="#home" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Home</a>
+          <a href="#about" class="hover:text-primary-600 dark:hover:text-primary-400 transition">About</a>
+          <a href="#services" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Services</a>
+          <a href="#portfolio" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Projects</a>
+          <a href="#contact" class="hover:text-primary-600 dark:hover:text-primary-400 transition">Contact</a>
+        </nav>
+        <!-- Dark Mode Toggle Button -->
+        <button id="darkModeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-ease">
+          <i id="darkIcon" class="fas fa-moon"></i>
+        </button>
+      </div>
+      
+      <!-- Mobile menu button + dark mode (simplified mobile nav using a dropdown approach but for simplicity we keep a mobile drawer? Actually we'll implement a responsive hamburger using JS + Tailwind) -->
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="mobileDarkToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button id="menuBtn" class="text-2xl focus:outline-none">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation Menu (hidden by default) -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 px-5 py-4 flex flex-col space-y-4 shadow-lg">
+      <a href="#home" class="block py-2 hover:text-primary-600 font-medium">Home</a>
+      <a href="#about" class="block py-2 hover:text-primary-600 font-medium">About</a>
+      <a href="#services" class="block py-2 hover:text-primary-600 font-medium">Services</a>
+      <a href="#portfolio" class="block py-2 hover:text-primary-600 font-medium">Projects</a>
+      <a href="#contact" class="block py-2 hover:text-primary-600 font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main class="overflow-hidden">
+    <!-- ================= HOME SECTION ================= -->
+    <section id="home" class="min-h-screen flex items-center py-16 md:py-20 px-5 md:px-8 animate-fade-in">
+      <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <!-- Left content -->
+        <div class="space-y-6 text-center md:text-left">
+          <div class="inline-block bg-primary-100 dark:bg-primary-900/40 text-white-700 dark:text-primary-300 px-4 py-1 rounded-full text-sm font-semibold">Helping Businesses Build Powerful Online Presence</div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+            Hi, I'm <span class="bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent">Haleemuddin</span>
+          </h1>
+          <p class="fancy-text">WordPress & Frontend Developer</p>
+          <p class="text-gray-600 dark:text-gray-400 max-w-lg mx-auto md:mx-0">
+            I specialize in creating responsive, user-friendly websites using HTML, CSS, JavaScript,Bootstrap and WordPress. I’m passionate about building clean designs and helping businesses grow online.
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+            <a href="#contact" class="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 inline-flex items-center gap-2">
+              Contact Me <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#portfolio" class="border border-gray-300 dark:border-gray-600 hover:border-primary-600 dark:hover:border-primary-500 bg-transparent py-3 px-6 rounded-full font-semibold transition-all hover:bg-gray-50 dark:hover:bg-gray-800 inline-flex items-center gap-2">
+              View Projects <i class="fas fa-code-branch"></i>
+            </a>
+          </div>
+        </div>
+        <!-- Right Profile Image with shadow & rounded -->
+        <div class="flex justify-center">
+          <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden ring-4 ring-primary-500/20 shadow-2xl bg-gradient-to-br from-indigo-100 to-blue-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center">
+            <img src="aleem.jpg" alt="Alex Rivera profile" class="w-full h-full object-cover object-top">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="py-20 px-5 md:px-8 bg-gray-50 dark:bg-gray-800/30">
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">About <span class="text-primary-600">Me</span></h2>
+          <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+          <p class="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Get to know my background and expertise</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="space-y-5">
+            <p class="text-gray-700 dark:text-gray-200 leading-relaxed">
+              I'm a passionate Frontend Developer with over One+ year of experience turning ideas into responsive, user-friendly web applications. I specialize in React, Vue, and Tailwind CSS, focusing on performance and accessibility.
+            </p>
+            <p class="text-gray-700 dark:text-gray-200 leading-relaxed">
+              My approach combines clean code with creative design to deliver exceptional digital experiences. I constantly stay up-to-date with modern web trends and best practices.
+            </p>
+            <div class="pt-2">
+              <h3 class="text-xl font-semibold mb-3">Core Skills</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">HTML5/CSS3</span>
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">Tailwind CSS</span>
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">JavaScript/ES6</span>
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">WordPress</span>
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">Responsive Design</span>
+                <span class="px-3 py-1 bg-white dark:bg-gray-800 shadow-sm rounded-full text-sm font-medium border">Seo</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md border border-gray-100 dark:border-gray-700">
+            <div class="space-y-4">
+              <div><span class="font-bold">Experience:</span> One+ year in frontend dev</div>
+              <div><span class="font-bold">Education:</span> B.A</div>
+              <div><span class="font-bold">Location:</span> Karachi,Pakistan (Remote)</div>
+              <div><span class="font-bold">Freelance:</span> Available for projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION (cards with Tailwind) ================= -->
+    <section id="services" class="py-20 px-5 md:px-8">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">What I <span class="text-primary-600">Provide</span></h2>
+          <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+          <p class="mt-4 text-gray-600 dark:text-gray-300">Professional services to bring your ideas to life</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Service Card 1 -->
+          <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
+            <div class="w-14 h-14 bg-primary-100 dark:bg-primary-900/50 rounded-xl flex items-center justify-center mb-5 text-primary-600 text-2xl">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Web Development</h3>
+            <p class="text-gray-600 dark:text-gray-400">High-performance, responsive websites using modern frameworks, optimized for speed and SEO.</p>
+          </div>
+          <!-- Service Card 2 -->
+          <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
+            <div class="w-14 h-14 bg-primary-100 dark:bg-primary-900/50 rounded-xl flex items-center justify-center mb-5 text-primary-600 text-2xl">
+              <i class="fas fa-paintbrush"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+            <p class="text-gray-600 dark:text-gray-400">Beautiful, intuitive interfaces with modern design systems, wireframing to high-fidelity prototypes.</p>
+          </div>
+          <!-- Service Card 3 -->
+          <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
+            <div class="w-14 h-14 bg-primary-100 dark:bg-primary-900/50 rounded-xl flex items-center justify-center mb-5 text-primary-600 text-2xl">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Responsive Design</h3>
+            <p class="text-gray-600 dark:text-gray-400">Pixel-perfect implementation for all devices, ensuring seamless experience from mobile to desktop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS SECTION - Updated with E-Commerce, Education, Blog Website -->
+    <section id="portfolio" class="py-20 px-5 md:px-8 bg-gray-50 dark:bg-gray-800/30">
+      <div class="container mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Latest <span class="text-primary-600">Projects</span></h2>
+          <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+          <p class="mt-4 text-gray-600 dark:text-gray-300">Featured work: E‑commerce, Education Platform, Blog CMS</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- PROJECT 1: E-COMMERCE PLATFORM -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all hover:shadow-2xl hover:-translate-y-1 duration-300 group">
+            <div class="h-52 overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center relative">
+              <img src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-commerce Dashboard" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+              <div class="absolute top-3 left-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm"><i class="fas fa-shopping-cart mr-1"></i> Live Demo</div>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold">UrbanMart E‑commerce</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 mb-4">Full-featured online marketplace with product filtering, cart management, secure checkout, and order tracking. Integrated Stripe payments and admin dashboard.</p>
+              
+              <div class="flex gap-3 pt-2 text-sm text-primary-600 dark:text-primary-400">
+                <a href="#" class="hover:underline flex items-center gap-1"><i class="fas fa-external-link-alt"></i> Preview</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PROJECT 2: EDUCATION PLATFORM (LMS) -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all hover:shadow-2xl hover:-translate-y-1 duration-300 group">
+            <div class="h-52 overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600">
+              <img src="https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=600" alt="E-learning Platform" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold">SkillUp Education</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 mb-4">Interactive Learning Management System (LMS) offering video courses, quizzes, progress tracking, and certificates. Features instructor dashboards and student forums.</p>
+              
+              <div class="flex gap-3 pt-2 text-sm text-primary-600 dark:text-primary-400">
+                <a href="#" class="hover:underline flex items-center gap-1"><i class="fas fa-external-link-alt"></i> Preview</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PROJECT 3: BLOG WEBSITE (Modern CMS) -->
+          <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg transition-all hover:shadow-2xl hover:-translate-y-1 duration-300 group">
+            <div class="h-52 overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600">
+              <img src="https://images.pexels.com/photos/262508/pexels-photo-262508.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern Blog Platform" class="w-full h-full object-cover transition-transform group-hover:scale-105">
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold">Nomad Stories Blog</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 mb-4">Feature-rich blogging platform with Markdown support, comment system, category filters, dark mode, and newsletter subscription. Optimized for SEO and fast loading.</p>
+              
+              <div class="flex gap-3 pt-2 text-sm text-primary-600 dark:text-primary-400">
+                <a href="#" class="hover:underline flex items-center gap-1"><i class="fas fa-external-link-alt"></i> Preview</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Additional note: all projects include image, title, short description & tech stack -->
+        <div class="text-center mt-12">
+          <a href="#" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold border-b border-primary-600 hover:gap-3 transition-all">View All Projects <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= CONTACT SECTION + FORM ================= -->
+    <section id="contact" class="py-20 px-5 md:px-8">
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-3">Get In <span class="text-primary-600">Touch</span></h2>
+          <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+          <p class="mt-4 text-gray-600 dark:text-gray-300">Let's collaborate on your next project</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Contact info + social -->
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 text-xl"><i class="fas fa-envelope"></i></div>
+              <div><p class="font-semibold">Email</p><p class="text-gray-600 dark:text-gray-400">aleemuddin790@gmail.com</p></div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 text-xl"><i class="fab fa-linkedin-in"></i></div>
+              <div><p class="font-semibold">LinkedIn</p><p class="text-gray-600 dark:text-gray-400">linkedin.com/Haleemuddin Adil</p></div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center text-primary-600 text-xl"><i class="fab fa-github"></i></div>
+              <div><p class="font-semibold">GitHub</p><p class="text-gray-600 dark:text-gray-400">https://aleem105.github.io/haleem_myportfolio/</p></div>
+            </div>
+            <div class="pt-4 flex space-x-5">
+              <a href="#" class="text-yellow-500 hover:text-primary-600 text-2xl transition"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="text-yellow-500 hover:text-primary-600 text-2xl transition"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-yellow-500 hover:text-primary-600 text-2xl transition"><i class="fab fa-dribbble"></i></a>
+            </div>
+          </div>
+          <!-- Contact Form with proper structure -->
+          <form action="#" method="POST" class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 space-y-5">
+            <div>
+              <label class="block text-sm font-medium mb-1">Full Name</label>
+              <input type="text" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition" placeholder="Full name">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Email Address</label>
+              <input type="email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 outline-none transition" placeholder="hello@example.com">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Message</label>
+              <textarea rows="4" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-primary-500 outline-none transition" placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-lg shadow-md transition-all transform hover:scale-[1.01] flex items-center justify-center gap-2">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+            <p class="text-xs text-center text-gray-400">I'll get back to you within 24h</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-100 dark:bg-gray-800/50 py-8 border-t border-gray-200 dark:border-gray-700">
+      <div class="container mx-auto px-5 text-center text-gray-600 dark:text-gray-400">
+        <p>© 2025 Haleemuddin— Built with Tailwind CSS & ❤️. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- JavaScript for mobile menu toggle, dark mode & smooth transitions -->
+  <script>
+    // Dark Mode Logic (with class toggling on html element)
+    const darkToggle = document.getElementById('darkModeToggle');
+    const mobileDarkToggle = document.getElementById('mobileDarkToggle');
+    const darkIcon = document.getElementById('darkIcon');
+    
+    // Check local storage or system preference
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      if(darkIcon) darkIcon.classList.remove('fa-moon');
+      if(darkIcon) darkIcon.classList.add('fa-sun');
+    } else {
+      document.documentElement.classList.remove('dark');
+      if(darkIcon) darkIcon.classList.remove('fa-sun');
+      if(darkIcon) darkIcon.classList.add('fa-moon');
+    }
+    
+    function toggleDarkMode() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        if(darkIcon) {
+          darkIcon.classList.remove('fa-sun');
+          darkIcon.classList.add('fa-moon');
+        }
+        // update mobile menu icon if visible (reuse same icons)
+        const mobileIcon = document.querySelector('#mobileDarkToggle i');
+        if(mobileIcon) {
+          mobileIcon.classList.remove('fa-sun');
+          mobileIcon.classList.add('fa-moon');
+        }
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        if(darkIcon) {
+          darkIcon.classList.remove('fa-moon');
+          darkIcon.classList.add('fa-sun');
+        }
+        const mobileIcon = document.querySelector('#mobileDarkToggle i');
+        if(mobileIcon) {
+          mobileIcon.classList.remove('fa-moon');
+          mobileIcon.classList.add('fa-sun');
+        }
+      }
+    }
+    if(darkToggle) darkToggle.addEventListener('click', toggleDarkMode);
+    if(mobileDarkToggle) mobileDarkToggle.addEventListener('click', toggleDarkMode);
+    
+    // Mobile Menu Hamburger
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      // Close mobile menu when clicking on any nav link (smooth)
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+    
+    // Bonus: active nav highlight while scrolling (simple)
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a, .mobile-menu-links a, #mobileMenu a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if(pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('text-primary-600', 'dark:text-primary-400');
+        if(link.getAttribute('href') === `#${current}`) {
+          link.classList.add('text-primary-600', 'dark:text-primary-400');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
